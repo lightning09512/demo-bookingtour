@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:replace="${title} ?: 'Tour Booking'">Tour Booking</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<header class="header">
+    <div class="container header-inner">
+        <div class="logo">Travel<span>Pro</span></div>
+        <nav>
+            <a th:href="@{/}">Trang chủ</a>
+            <a th:href="@{/tours}">Danh mục tour</a>
+            <a th:href="@{/tours/admin}">Quản trị tour</a>
+            <a th:href="@{/booking/admin}">Quản lý đặt tour</a>
+            <a th:href="@{/auth/login}" th:if="${session.isLoggedIn == null}">Đăng nhập</a>
+            <a th:href="@{/auth/register}" th:if="${session.isLoggedIn == null}">Đăng ký</a>
+            <span th:if="${session.isLoggedIn != null}" style="color: #1d4ed8; margin-left: 16px;">
+                Xin chào, <strong th:text="${session.username}"></strong> | 
+                <a th:href="@{/auth/logout}" style="color: #dc2626; text-decoration: none;">Đăng xuất</a>
+            </span>
+        </nav>
+    </div>
+</header>
+
+<main class="container" th:insert="~{::body}"></main>
+
+<footer class="footer">
+    <div class="container">
+        © 2025 TravelPro - Website quản lý tour và đặt tour online
+    </div>
+</footer>
+</body>
+</html>
+
+

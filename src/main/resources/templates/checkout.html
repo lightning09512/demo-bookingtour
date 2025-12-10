@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thanh toán - TravelPro</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="container">
+    <section class="section">
+        <h1 class="section-title">Thanh toán</h1>
+
+        <div class="checkout-layout">
+            <div class="checkout-summary">
+                <h2 class="checkout-subtitle">Đơn hàng của bạn</h2>
+                <div class="checkout-items">
+                    <div class="checkout-item" th:each="item : ${cartItems}">
+                        <img th:src="${item.tour.imageUrl}" alt="" class="checkout-item-image">
+                        <div class="checkout-item-info">
+                            <h4 th:text="${item.tour.name}">Tên tour</h4>
+                            <p class="checkout-item-location" th:text="${item.tour.location}">Địa điểm</p>
+                            <p class="checkout-item-meta">
+                                <span th:text="${item.quantity} + ' người'">2 người</span> ·
+                                <span th:text="${item.tour.days} + ' ngày'">3 ngày</span>
+                            </p>
+                        </div>
+                        <div class="checkout-item-price">
+                            <span th:if="${item.tour.isOnSale()}" class="tour-price-old" th:text="${#numbers.formatInteger(item.tour.price * item.quantity, 0, 'POINT')} + ' đ'"></span>
+                            <span class="tour-price-new" th:text="${#numbers.formatInteger(item.tour.getDiscountedPrice() * item.quantity, 0, 'POINT')} + ' đ'"></span>
+                            <span th:if="${!item.tour.isOnSale()}" th:text="${#numbers.formatInteger(item.tour.price * item.quantity, 0, 'POINT')} + ' đ'"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="checkout-total">
+                    <div class="checkout-total-row">
+                        <span>Tạm tính:</span>
+                        <span th:text="${#numbers.formatInteger(subtotal, 0, 'POINT')} + ' đ'">0 đ</span>
+                    </div>
+                    <div class="checkout-total-row">
+                        <span>Phí dịch vụ:</span>
+                        <span th:text="${#numbers.formatInteger(serviceFee, 0, 'POINT')} + ' đ'">0 đ</span>
+                    </div>
+                    <div class="checkout-total-row checkout-total-final">
+                        <span>Tổng cộng:</span>
+                        <span class="total-amount" th:text="${#numbers.formatInteger(total, 0, 'POINT')} + ' đ'">0 đ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="checkout-form-wrapper">
+                <form class="form checkout-form" th:action="@{/checkout/process}" method="post">
+                    <h2 class="checkout-subtitle">Thông tin thanh toán</h2>
+
+                    <div class="form-group">
+                        <label>Họ và tên</label>
+                        <input type="text" name="customerName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="customerEmail" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Số điện thoại</label>
+                        <input type="text" name="customerPhone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phương thức thanh toán</label>
+                        <div class="payment-methods">
+                            <label class="payment-method">
+                                <input type="radio" name="paymentMethod" value="bank" checked>
+                                <span>Chuyển khoản ngân hàng</span>
+                            </label>
+                            <label class="payment-method">
+                                <input type="radio" name="paymentMethod" value="cash">
+                                <span>Thanh toán khi nhận tour</span>
+                            </label>
+                            <label class="payment-method">
+                                <input type="radio" name="paymentMethod" value="card">
+                                <span>Thẻ tín dụng/Ghi nợ</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ghi chú (tùy chọn)</label>
+                        <textarea name="notes" rows="3" placeholder="Ghi chú thêm cho đơn hàng..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary checkout-submit">Xác nhận thanh toán</button>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

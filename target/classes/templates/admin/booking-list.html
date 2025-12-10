@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách đặt tour - TravelPro</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="container">
+    <section class="section">
+        <h1 class="section-title">Danh sách khách đặt tour</h1>
+
+        <table class="table">
+            <thead>
+            <tr>
+                <th>Mã đặt tour</th>
+                <th>Mã tour</th>
+                <th>Tên khách hàng</th>
+                <th>Email</th>
+                <th>Số điện thoại</th>
+                <th>Số khách</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="booking : ${bookings}">
+                <td th:text="${booking.id}">1</td>
+                <td th:text="${booking.tourId}">1</td>
+                <td th:text="${booking.customerName}">Nguyễn Văn A</td>
+                <td th:text="${booking.customerEmail}">a@example.com</td>
+                <td th:text="${booking.customerPhone}">0123456789</td>
+                <td th:text="${booking.numberOfGuests}">2</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
+
+

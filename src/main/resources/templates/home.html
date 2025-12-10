@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Trang chủ - TravelPro</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<header class="header">
+    <div class="container header-inner">
+        <div class="logo">Travel<span>Pro</span></div>
+        <nav>
+            <a th:href="@{/}">Trang chủ</a>
+            <a th:href="@{/tours}">Danh mục tour</a>
+            <a th:href="@{/tours/admin}">Quản trị tour</a>
+            <a th:href="@{/booking/admin}">Quản lý đặt tour</a>
+            <a th:href="@{/auth/login}" th:if="${session.isLoggedIn == null}">Đăng nhập</a>
+            <a th:href="@{/auth/register}" th:if="${session.isLoggedIn == null}">Đăng ký</a>
+            <span th:if="${session.isLoggedIn != null}" style="color: #1d4ed8; margin-left: 16px;">
+                Xin chào, <strong th:text="${session.username}"></strong> | 
+                <a th:href="@{/auth/logout}" style="color: #dc2626; text-decoration: none;">Đăng xuất</a>
+            </span>
+            <a th:href="@{/booking/checkout}" class="cart-icon" title="Giỏ hàng">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                </svg>
+                <span class="cart-badge">0</span>
+            </a>
+            <a href="#" class="payment-icon" title="Thanh toán">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                </svg>
+            </a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="container hero-layout">
+            <div class="hero-content">
+                <p class="hero-badge">Giải pháp đặt tour trực tuyến</p>
+                <h1>Khám phá thế giới cùng <span>TravelPro</span></h1>
+                <p>Quản lý tour, theo dõi lịch khởi hành và đặt tour online chỉ với vài bước đơn giản.</p>
+                <div class="hero-actions">
+                    <a class="btn-primary" th:href="@{/tours}">Xem danh mục tour</a>
+                    <a class="btn-secondary" th:href="@{/booking/admin}">Quản lý đặt tour</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <p class="hero-card-title">Hệ thống dành cho</p>
+                    <ul>
+                        <li>Nhà quản trị: quản lý tour, khách đặt</li>
+                        <li>Khách hàng: tìm kiếm, lọc và đặt tour online</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section container">
+        <div class="section-header">
+            <h2 class="section-title">Tour nổi bật</h2>
+            <p class="section-subtitle">Một số tour tiêu biểu đang mở bán. Xem chi tiết để đặt tour ngay.</p>
+        </div>
+        <div class="tour-grid">
+            <article class="tour-card" th:each="tour : ${tours}">
+                <img th:src="${tour.imageUrl}" alt="" class="tour-image">
+                <div class="tour-content">
+                    <h3 th:text="${tour.name}">Tên tour</h3>
+                    <p class="tour-location" th:text="${tour.location}">Địa điểm</p>
+                    <p class="tour-meta">
+                        <span th:text="${tour.days} + ' ngày'">3 ngày</span>
+                    </p>
+                    <div class="tour-price-section" th:if="${tour.isOnSale()}">
+                        <span class="tour-price-old" th:text="${#numbers.formatInteger(tour.price, 0, 'POINT')} + ' đ'"></span>
+                        <span class="tour-price-new" th:text="${#numbers.formatInteger(tour.getDiscountedPrice(), 0, 'POINT')} + ' đ'"></span>
+                        <span class="tour-discount-badge" th:text="'-' + ${#numbers.formatInteger(tour.discount, 0, 'POINT')} + '%'"></span>
+                    </div>
+                    <div class="tour-price-section" th:if="${!tour.isOnSale()}">
+                        <span class="tour-price-normal" th:text="${#numbers.formatInteger(tour.price, 0, 'POINT')} + ' đ'"></span>
+                    </div>
+                    <div class="tour-actions">
+                        <a class="btn-secondary" th:href="@{'/tours/' + ${tour.id}}">Xem chi tiết</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
+
+

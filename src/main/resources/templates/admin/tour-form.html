@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Form tour - TravelPro</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="container">
+    <section class="section">
+        <h1 class="section-title" th:text="${tour.id} == null ? 'Thêm tour mới' : 'Chỉnh sửa tour'">Form</h1>
+
+        <form class="form" th:action="@{/tours/admin}" th:object="${tour}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <div class="form-group">
+                <label>Tên tour</label>
+                <input type="text" th:field="*{name}">
+                <span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Ảnh tour (URL)</label>
+                <input type="text" th:field="*{imageUrl}">
+                <span class="error" th:if="${#fields.hasErrors('imageUrl')}" th:errors="*{imageUrl}"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Giá tour</label>
+                <input type="number" th:field="*{price}">
+                <span class="error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Địa điểm</label>
+                <input type="text" th:field="*{location}">
+                <span class="error" th:if="${#fields.hasErrors('location')}" th:errors="*{location}"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Số ngày</label>
+                <input type="number" th:field="*{days}">
+                <span class="error" th:if="${#fields.hasErrors('days')}" th:errors="*{days}"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Ngày khởi hành</label>
+                <input type="date" th:field="*{startDate}">
+                <span class="error" th:if="${#fields.hasErrors('startDate')}" th:errors="*{startDate}"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Số khách tối đa</label>
+                <input type="number" th:field="*{maxGuests}">
+                <span class="error" th:if="${#fields.hasErrors('maxGuests')}" th:errors="*{maxGuests}"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Mô tả chi tiết</label>
+                <textarea rows="4" th:field="*{description}"></textarea>
+                <span class="error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Giảm giá (%)</label>
+                <input type="number" th:field="*{discount}" min="0" max="100" step="0.01" placeholder="Nhập % giảm giá (ví dụ: 15)">
+                <span class="error" th:if="${#fields.hasErrors('discount')}" th:errors="*{discount}"></span>
+                <small style="color: #6b7280; font-size: 12px;">Nhập phần trăm giảm giá (0-100). Để trống nếu không giảm giá.</small>
+            </div>
+
+            <button class="btn-primary" type="submit">Lưu tour</button>
+            <a class="btn-secondary" th:href="@{/tours/admin}">Hủy</a>
+        </form>
+    </section>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
+
+

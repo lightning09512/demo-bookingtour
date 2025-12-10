@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header class="header" th:fragment="header">
+    <div class="container header-inner">
+        <div class="logo">Travel<span>Pro</span></div>
+        <nav>
+            <a th:href="@{/}">Trang chủ</a>
+            <a th:href="@{/tours}">Danh mục tour</a>
+            <a th:href="@{/tours/admin}">Quản trị tour</a>
+            <a th:href="@{/booking/admin}">Quản lý đặt tour</a>
+            <a th:href="@{/auth/login}" th:if="${session.isLoggedIn == null}">Đăng nhập</a>
+            <a th:href="@{/auth/register}" th:if="${session.isLoggedIn == null}">Đăng ký</a>
+            <span th:if="${session.isLoggedIn != null}" style="color: #1d4ed8; margin-left: 16px;">
+                Xin chào, <strong th:text="${session.username}"></strong> | 
+                <a th:href="@{/auth/logout}" style="color: #dc2626; text-decoration: none;">Đăng xuất</a>
+            </span>
+            <a th:href="@{/booking/checkout}" class="cart-icon" title="Giỏ hàng">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                </svg>
+                <span class="cart-badge">0</span>
+            </a>
+            <a href="#" class="payment-icon" title="Thanh toán">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                </svg>
+            </a>
+        </nav>
+    </div>
+</header>
+</body>
+</html>

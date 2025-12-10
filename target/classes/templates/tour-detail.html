@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi tiết tour - TravelPro</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="container">
+    <section class="section" th:object="${tour}">
+        <a th:href="@{/tours}" class="back-link">&larr; Quay lại danh sách tour</a>
+
+        <div class="tour-detail">
+            <img th:src="*{imageUrl}" alt="" class="tour-detail-image">
+            <div class="tour-detail-content">
+                <h1 th:text="*{name}">Tên tour</h1>
+                <p class="tour-location" th:text="*{location}">Địa điểm</p>
+                <p class="tour-meta">
+                    <span th:text="*{days} + ' ngày'">3 ngày</span> ·
+                    <span th:text="${#temporals.format(tour.startDate, 'dd/MM/yyyy')}">Ngày khởi hành</span> ·
+                    <span th:text="*{maxGuests} + ' khách tối đa'">20 khách</span>
+                </p>
+                <div class="tour-price-section" th:if="${tour.isOnSale()}">
+                    <span class="tour-price-old" th:text="${#numbers.formatInteger(tour.price, 0, 'POINT')} + ' đ'"></span>
+                    <span class="tour-price-new" th:text="${#numbers.formatInteger(tour.getDiscountedPrice(), 0, 'POINT')} + ' đ'"></span>
+                    <span class="tour-discount-badge" th:text="'-' + ${#numbers.formatInteger(tour.discount, 0, 'POINT')} + '%'"></span>
+                </div>
+                <div class="tour-price-section" th:if="${!tour.isOnSale()}">
+                    <span class="tour-price-normal" th:text="${#numbers.formatInteger(tour.price, 0, 'POINT')} + ' đ'"></span>
+                </div>
+                <p th:text="*{description}">Mô tả chi tiết</p>
+
+                <a class="btn-primary" th:href="@{'/booking/' + *{id}}">Đặt tour ngay</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
+
+

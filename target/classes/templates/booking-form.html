@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đặt tour - TravelPro</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="container">
+    <section class="section" th:object="${tour}">
+        <h1 class="section-title">Đặt tour: <span th:text="*{name}">Tên tour</span></h1>
+
+        <div class="booking-layout">
+            <div class="booking-summary">
+                <img th:src="*{imageUrl}" alt="" class="tour-image">
+                <h3 th:text="*{location}">Địa điểm</h3>
+                <p>
+                    <strong>Giá:</strong>
+                    <span th:if="${tour.isOnSale()}" class="tour-price-old" th:text="${#numbers.formatInteger(tour.price, 0, 'POINT')} + ' đ'"></span>
+                    <span th:if="${tour.isOnSale()}" class="tour-price-new" th:text="${#numbers.formatInteger(tour.getDiscountedPrice(), 0, 'POINT')} + ' đ'"></span>
+                    <span th:if="${!tour.isOnSale()}" th:text="${#numbers.formatInteger(tour.price, 0, 'POINT')} + ' đ'"></span>
+                    <span th:if="${tour.isOnSale()}" class="tour-discount-badge" th:text="'-' + ${#numbers.formatInteger(tour.discount, 0, 'POINT')} + '%'"></span>
+                </p>
+                <p>
+                    <strong>Ngày khởi hành:</strong>
+                    <span th:text="${#temporals.format(tour.startDate, 'dd/MM/yyyy')}">Ngày</span>
+                </p>
+                <p>
+                    <strong>Số ngày:</strong>
+                    <span th:text="*{days} + ' ngày'">3 ngày</span>
+                </p>
+            </div>
+
+            <form class="form" th:action="@{/booking}" method="post" th:object="${booking}">
+                <input type="hidden" th:field="*{tourId}">
+
+                <div class="form-group">
+                    <label>Họ tên</label>
+                    <input type="text" th:field="*{customerName}">
+                    <span class="error" th:if="${#fields.hasErrors('customerName')}" th:errors="*{customerName}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" th:field="*{customerEmail}">
+                    <span class="error" th:if="${#fields.hasErrors('customerEmail')}" th:errors="*{customerEmail}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Số điện thoại</label>
+                    <input type="text" th:field="*{customerPhone}">
+                    <span class="error" th:if="${#fields.hasErrors('customerPhone')}" th:errors="*{customerPhone}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Số lượng khách</label>
+                    <input type="number" min="1" th:field="*{numberOfGuests}">
+                    <span class="error" th:if="${#fields.hasErrors('numberOfGuests')}" th:errors="*{numberOfGuests}"></span>
+                </div>
+
+                <button class="btn-primary" type="submit">Xác nhận đặt tour</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
+
+

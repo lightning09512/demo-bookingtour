@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đặt tour thành công - TravelPro</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="container">
+    <section class="section">
+        <h1 class="section-title">Đặt tour thành công</h1>
+
+        <div class="success-box">
+            <p>Cảm ơn bạn đã đặt tour tại TravelPro.</p>
+            <p>
+                Chúng tôi đã ghi nhận thông tin đặt tour
+                <strong th:text="${tour.name}">Tên tour</strong>
+                cho khách hàng
+                <strong th:text="${booking.customerName}">Tên KH</strong>.
+            </p>
+            <p>
+                Email xác nhận sẽ được gửi tới:
+                <strong th:text="${booking.customerEmail}">Email</strong>.
+            </p>
+            <a class="btn-primary" th:href="@{/tours}">Xem thêm tour khác</a>
+        </div>
+    </section>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
+
+

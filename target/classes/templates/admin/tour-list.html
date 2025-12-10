@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản trị tour - TravelPro</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="container">
+    <section class="section">
+        <h1 class="section-title">Quản trị tour</h1>
+        <a class="btn-primary" th:href="@{/tours/admin/new}">Thêm tour mới</a>
+
+        <table class="table">
+            <thead>
+            <tr>
+                <th>Tên tour</th>
+                <th>Địa điểm</th>
+                <th>Giá</th>
+                <th>Số ngày</th>
+                <th>Ngày khởi hành</th>
+                <th>Max khách</th>
+                <th>Hành động</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="tour : ${tours}">
+                <td th:text="${tour.name}">Tên</td>
+                <td th:text="${tour.location}">Địa điểm</td>
+                <td th:text="${#numbers.formatInteger(tour.price,0,'POINT')} + ' đ'">Giá</td>
+                <td th:text="${tour.days}">Số ngày</td>
+                <td th:text="${#temporals.format(tour.startDate,'dd/MM/yyyy')}">Ngày</td>
+                <td th:text="${tour.maxGuests}">Max</td>
+                <td>
+                    <a class="btn-secondary btn-small" th:href="@{'/tours/admin/edit/' + ${tour.id}}">Sửa</a>
+                    <form th:action="@{'/tours/admin/delete/' + ${tour.id}}" method="post" style="display:inline">
+                        <button class="btn-danger btn-small" type="submit">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
+
+
